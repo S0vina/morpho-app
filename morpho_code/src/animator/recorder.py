@@ -4,7 +4,12 @@ from typing import Iterator
 
 class Recorder:
     def __init__(self) -> None:
-        self.tape: list[MorphStep] = []
+        self._tape: list[MorphStep] = []
+
+    @property
+    def tape(self):
+        """Returns Tape"""
+        return self._tape
 
     def record(self, cam: Iterator[MorphStep]):
-        self.tape = list(cam)
+        self._tape = list(cam)
