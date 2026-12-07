@@ -10,7 +10,7 @@ class Player:
         self.parts: list[Recorder] = parts
         self._steps_index: int = 0
         self._part_index: int = 0
-        self._speed: float = 0
+        self._speed: float = 1.0
         self._playing: bool = False
 
     @property
@@ -45,49 +45,63 @@ class Player:
     def speed(self) -> float:
         return self._speed
 
-    # avança um passo no processo da operação
-    def advance(self):
-        self._steps_index += 1
-        return self.parts[self.part_index].tape[self.step_index]
-
-    def go_back(self):
-        self._steps_index -= 1
-        return self.parts[self.part_index].tape[self.step_index]
-
-    def skip_foward(self):
-        self._steps_index += 5
-        return self.parts[self.part_index].tape[self.step_index]
-
-    def skip_back(self):
-        self._steps_index -= 5
-        return self.parts[self.part_index].tape[self.step_index]
-
-    def select_iteration(self, i: int):
-        self._steps_index = i
-        return self.parts[self.part_index].tape[self._steps_index]
-
-    def go_to_end(self) -> bool:
-        if self.at_end:
-            return False
-
-        self._steps_index = len(self.current_part.tape) - 1
-        return True
-
-    def go_to_start(self):
-        if self.at_start:
-            return False
-
-        self._steps_index = 0
-        return True
-
-    def go_to_critical_points(self):
-        pass
-
     def set_speed(self, steps_ps: float):
         """Controls how fast play() auto-advances. UI uses this for its timer."""
         if steps_ps <= 0:
             raise ValueError("Speed must be positive.")
         self._speed = steps_ps
+
+    # avança um passo no processo da operação
+    def advance(self):
+        if self.at_end:
+            return None
+
+        self._steps_index += 1
+        return self.parts[self.part_index].tape[self.step_index]
+
+    def go_back(self):
+        if self.at_start:
+            return None
+
+        self._steps_index -= 1
+        return self.parts[self.part_index].tape[self.step_index]
+
+    def skip_foward(self):
+        if self.at_end:
+            return None
+
+        self._steps_index = min(self._steps_index + 5, len(self.current_part.tape) - 1)
+
+    def skip_back(self):
+        if self.at_start:
+            return None
+
+        self._steps_index = max(self._steps_index - 5, 0)
+
+    def select_iteration(self, i: int):
+        if i >= 0 and i <= len(self.parts[self.part_index].tape):
+            self._steps_index = i
+
+        return self.parts[self.part_index].tape[self._steps_index]
+
+    def go_to_end(self):
+        if self.at_end:
+            return None
+
+        self._steps_index = len(self.current_part.tape) - 1
+
+        return self.parts[self.part_index].tape[self._steps_index]
+
+    def go_to_start(self):
+        if self.at_start:
+            return None
+
+        self._steps_index = 0
+
+        return self.parts[self.part_index].tape[self._steps_index]
+
+    def go_to_critical_points(self):
+        pass
 
     def change_parts(self):
         pass
