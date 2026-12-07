@@ -6,7 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "morpho-app"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["pdi @ git+https://github.com/S0vina/pdi_lib.git"]
+dependencies = ["pdi @ file:///home/hillan/dev/projetos/pdi_lib/"]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["morpho-app*"]
