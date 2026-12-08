@@ -45,6 +45,10 @@ class Player:
     def speed(self) -> float:
         return self._speed
 
+    @property
+    def total_steps(self) -> int:
+        return len(self.current_part)
+
     def play(self) -> None:
         if self.at_end:
             return
