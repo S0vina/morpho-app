@@ -26,11 +26,17 @@ class AppController(QObject):
         self._timer.timeout.connect(self._tick)
 
     # === Privados ===
+    def _is_player_none(self) -> bool:
+        return self._player is None
+
     def _build_player(self, player):
         self._player = player
         self.ready.emit()
 
-    # === Carregando as imagens ===
+    def _tick(self) -> None:
+        self.advance()
+
+    # === image loading ===
     def load_image(self, path: str) -> None:
         """Load image from path. Called by UI after file dialog."""
         try:
@@ -73,3 +79,75 @@ class AppController(QObject):
             self._build_player([recorder])
         except Exception as e:
             self.error.emit(f"Algorithm failed: {e}")
+
+    # === Execution commands ===
+    def play(self) -> None:
+        if self._is_player_none():
+            return
+
+        self._player.play()
+        interval_ms = int(1000 / max(self._player.speed, 0.1))
+        self._timer.start(interval_ms)
+        self.playback_state.emit(True)
+
+    def pause(self) -> None:
+        if self._is_player_none():
+            return
+
+        self._player.pause()
+        self._timer.stop()
+        self.playback_state.emit(False)
+
+    def advance(self):
+        if self._is_player_none():
+            return
+
+        self._player.advance()
+
+    def go_back(self):
+        if self._is_player_none():
+            return
+
+        self._player.go_back()
+
+    def skip_foward(self):
+        if self._is_player_none():
+            return
+
+        self._player.skip_foward()
+
+    def skip_back(self):
+        if self._is_player_none():
+            return
+
+        self._player.go_back()
+
+    def go_to_start(self):
+        if self._is_player_none():
+            return
+
+        self._player.go_to_start()
+
+    def go_to_end(self):
+        if self._is_player_none():
+            return
+
+        self._player.go_to_end()
+
+    def select_step(self, i: int):
+        if self._is_player_none():
+            return
+
+        self._player.select_iteration(i)
+
+    def change(self, i: int):
+        if self._is_player_none():
+            return
+
+        self._player.change_parts(i)
+
+    def set_speed(self, fps: float):
+        if self._is_player_none():
+            return
+
+        self._player.set_speed(fps)
