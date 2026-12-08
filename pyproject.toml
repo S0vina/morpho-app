@@ -4,10 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "morpho-app"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.10"
-dependencies = ["pdi @ file:///home/hillan/dev/projetos/pdi_lib/"]
+dependencies = [
+  "PyQt6",
+  "numpy",
+  "pdi @ file:///home/hillan/dev/projetos/pdi_lib",
+]
 
 [tool.setuptools.packages.find]
-where = ["."]
-include = ["morpho-app*"]
+where = ["src"]

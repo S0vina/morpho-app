@@ -103,5 +103,10 @@ class Player:
     def go_to_critical_points(self):
         pass
 
-    def change_parts(self):
-        pass
+    def change_parts(self, part_index: int) -> None:
+        if not 0 <= part_index < len(self.parts):
+            raise IndexError(f"Part index {part_index} out of range.")
+
+        self._part_index = part_index
+        self._steps_index = 0
+        self._playing = False
