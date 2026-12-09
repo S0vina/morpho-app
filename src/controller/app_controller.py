@@ -19,7 +19,7 @@ class AppController(QObject):
 
         self._image_path: str | None = None
         self._image = None  # loaded image (pdi_lib Image)
-        self._player: Player
+        self.player: Player
 
         # Timer drives auto-advance during play()
         self._timer = QTimer(self)
@@ -29,12 +29,17 @@ class AppController(QObject):
     def _is_player_none(self) -> bool:
         return self._player is None
 
-    def _build_player(self, player: Player):
-        self._player = player
+    def _build_player(self, records: list[Recorder]):
+        self._player = Player(records)
         self.ready.emit()
 
     def _tick(self) -> None:
         self.advance()
+
+    # === propertys ===
+    @property
+    def current_step(self):
+        return self._player.current_step
 
     # === image loading ===
     def load_image(self, path: str) -> None:

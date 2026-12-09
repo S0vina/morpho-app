@@ -9,10 +9,10 @@ from PyQt6.QtWidgets import (
 )
 from PyQt6.QtCore import Qt
 
-from controller.app_controller import AppController
-from ui.panels.overview import OverviewPanel
-from ui.panels.zoom import ZoomPanel
-from ui.controls.toolbar import Toolbar
+from src.controller.app_controller import AppController
+from src.ui.painels.overview import OverviewPanel
+from src.ui.painels.zoom import ZoomPanel
+from src.ui.controls.toolbar import Toolbar
 
 
 class MainWindow(QMainWindow):
@@ -78,3 +78,28 @@ class MainWindow(QMainWindow):
         self.toolbar.set_controls_enabled(True)
         self.toolbar.reset_scrubber(self.controller.player.total_steps)
         step = self.controller.current_step
+        if step:
+            self.overview.update_step(step)
+            self.zoom.update_step(step)
+        self.status.showMessage("Ready. Press play or step through manually.")
+
+    def _on_step_changed(self, step) -> None:
+        self.overview.update_step(step)
+        self.zoom.update_step(step)
+        self.toolbar.update_scrubber(self.controller.player.step_index)
+        self.status.showMessage(
+            f"Part {self.controller.player.part_index + 1} · "
+            f"Step {self.controller.player.step_index + 1} / "
+            f"{self.controller.player.total_steps} · "
+            f"{step.label}"
+        )
+
+    def _on_part_changed(self, part_index: int) -> None:
+        self.status.showMessage(f"Switched to SE pass {part_index + 1}.")
+
+    def _on_playback_state(self, playing: bool) -> None:
+        self.toolbar.set_playing(playing)
+
+    def _on_error(self, message: str) -> None:
+        QMessageBox.critical(self, "Error", message)
+        self.status.showMessage(f"Error: {message}")
