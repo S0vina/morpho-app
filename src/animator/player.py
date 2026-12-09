@@ -91,7 +91,7 @@ class Player:
         self._steps_index = max(self._steps_index - 5, 0)
 
     def select_iteration(self, i: int):
-        if i >= 0 and i <= len(self.parts[self.part_index].tape):
+        if i >= 0 and i < len(self.parts[self.part_index].tape):
             self._steps_index = i
 
         return self.parts[self.part_index].tape[self._steps_index]

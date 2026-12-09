@@ -1,18 +1,16 @@
-from pdi import Image
-from pdi import StructElement
-from pdi import Morphology
+import sys
+from PyQt6.QtWidgets import QApplication
+from src.ui.main_window import MainWindow
+from src.controller.app_controller import AppController
+from src.ui.themes import DARK_THEME
 
 
 if __name__ == "__main__":
-    pinguin = Image.get_data("~/Imagens/lena_gray.bmp")
-    print(pinguin)
+    app = QApplication(sys.argv)
+    app.setStyleSheet(DARK_THEME)
 
-    Image.plot(pinguin)
+    controller = AppController()
+    window = MainWindow(controller)
+    window.show()
 
-    kernel = StructElement.any_shape(None, None, 3, 3, 1)
-
-    erod_pinguin = Morphology.erosion(pinguin, kernel)
-
-    Image.plot(erod_pinguin)
-
-    recorder = Recorder()
+    sys.exit(app.exec())
