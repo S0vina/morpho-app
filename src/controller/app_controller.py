@@ -19,7 +19,7 @@ class AppController(QObject):
 
         self._image_path: str | None = None
         self._image = None  # loaded image (pdi_lib Image)
-        self._player: Player | None = None
+        self._player: Player
 
         # Timer drives auto-advance during play()
         self._timer = QTimer(self)
@@ -29,7 +29,7 @@ class AppController(QObject):
     def _is_player_none(self) -> bool:
         return self._player is None
 
-    def _build_player(self, player):
+    def _build_player(self, player: Player):
         self._player = player
         self.ready.emit()
 
@@ -110,11 +110,11 @@ class AppController(QObject):
 
         self._player.go_back()
 
-    def skip_foward(self):
+    def skip_forward(self):
         if self._is_player_none():
             return
 
-        self._player.skip_foward()
+        self._player.skip_forward()
 
     def skip_back(self):
         if self._is_player_none():
@@ -140,7 +140,7 @@ class AppController(QObject):
 
         self._player.select_iteration(i)
 
-    def change(self, i: int):
+    def change_part(self, i: int):
         if self._is_player_none():
             return
 

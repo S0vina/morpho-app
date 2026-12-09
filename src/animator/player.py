@@ -47,7 +47,7 @@ class Player:
 
     @property
     def total_steps(self) -> int:
-        return len(self.current_part)
+        return len(self.current_part.tape)
 
     def play(self) -> None:
         if self.at_end:
@@ -78,7 +78,7 @@ class Player:
         self._steps_index -= 1
         return self.parts[self.part_index].tape[self.step_index]
 
-    def skip_foward(self):
+    def skip_forward(self):
         if self.at_end:
             return None
 
@@ -115,5 +115,10 @@ class Player:
     def go_to_critical_points(self):
         pass
 
-    def change_parts(self):
-        pass
+    def change_parts(self, part_index: int) -> None:
+        if not 0 <= part_index < len(self.parts):
+            raise IndexError(f"Part index {part_index} out of range.")
+
+        self._part_index = part_index
+        self._steps_index = 0
+        self._playing = False
